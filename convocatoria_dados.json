@@ -1,0 +1,69 @@
+{
+ "versao": 1,
+ "clube": "SC Esmoriz",
+ "recinto_casa": "Estádio da Barrinha - Sintético",
+ "padroes": {
+  "7": {
+   "escalao": "Traquinas U9",
+   "divisao": "Divisão Única",
+   "treinador": "Hugo Gomes",
+   "adjunto": "Diogo Pereira"
+  },
+  "5": {
+   "escalao": "Traquinas U8",
+   "divisao": "Divisão Única",
+   "treinador": "Diogo Pereira",
+   "adjunto": ""
+  },
+  "9": {
+   "escalao": "Infantis U12",
+   "divisao": "Divisão Única",
+   "treinador": "Bruno Monteiro",
+   "adjunto": ""
+  },
+  "11": {
+   "escalao": "Infantis U13",
+   "divisao": "Divisão Única",
+   "treinador": "João Silva",
+   "adjunto": ""
+  }
+ },
+ "locais_treino": [
+  "Barrinha - Sintético",
+  "Barrinha - Relva",
+  "Palestra",
+  "Praia",
+  "Outro"
+ ],
+ "recintos": {
+  "7": {
+   "ADC Lobão": "C. S. Tiago de Lobão",
+   "CD Arrifanense": "C. Treinos CD Arrifanense",
+   "F.C. Cortegaça \"B\"": "Parque do Buçaquinho",
+   "Fiães SC": "Academia Fiães SC",
+   "ADRC Inter Fut": "C. Manuel Emílio Santos",
+   "CD Feirense \"Henrique Nunes\"": "CD Rodrigo Nunes"
+  },
+  "5": {}
+ },
+ "numeros": {
+  "André Dias": 2,
+  "Daniel Fares": 29,
+  "Danilo Silva": 23,
+  "Dinis Carmo": 18,
+  "Dinis Pimenta": 21,
+  "Iker Castilho": 11,
+  "João Moreira": 27,
+  "João Santos": 17,
+  "Lourenço Rocha": 5,
+  "Martim Barbosa": 8,
+  "Nuno Almeida": 10,
+  "Rafael Araújo": 16,
+  "Santiago Oliveira": 99,
+  "Tiago Sousa": 9,
+  "Tomás Gonçalves": 7,
+  "Tomás Oliveira": 6,
+  "Tomás Vieira": 28,
+  "Valentim Cadete": 20
+ }
+}
