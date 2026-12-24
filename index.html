@@ -117,13 +117,76 @@ dialog.big{width:min(1040px,96vw)}.xh{display:flex;justify-content:space-between
 .cx-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:10px}.cx-k div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.cx-k b{display:block;font-size:1.15rem}.cx-k span{font-size:.72rem;color:var(--mu)}
 .cx-ft{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--bd);background:var(--card);flex-wrap:wrap}.cx-a2{flex:1;min-width:150px;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;cursor:pointer;padding:6px 12px}.cx-a2 b{font-size:1.4rem}.cx-a2 span{display:grid;text-align:left;line-height:1.15}.cx-a2 small{color:var(--mu);font-weight:500;font-size:.72rem}.cx-a2.p{background:var(--ac);border-color:var(--ac);color:#fff}.cx-a2.p small{color:rgba(255,255,255,.85)}
 .cx-f>*,.cx-l,.cx-s{min-width:0}.cx-f{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}.cx-l input,.cx-l select,.cx-l textarea,.dp-in{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}.cx-l input[type=time],.cx-l input[type=date]{display:block;text-align:left;padding-left:12px}
-#lock{display:none;position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;background:linear-gradient(160deg,#064e3b,#0f172a);color:#fff;overflow:auto;padding:24px}html.locked #lock{display:flex}html.locked body>*:not(#lock){visibility:hidden!important}
-.lk-b{width:min(340px,100%);text-align:center}.lk-ic{font-size:3rem}.lk-b h1{margin:6px 0 2px;font-size:1.5rem;color:#fff}.lk-s{color:rgba(255,255,255,.75);margin:0 0 18px;min-height:1.3em}.lk-d{display:flex;gap:14px;justify-content:center;margin-bottom:24px}.lk-d i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}.lk-d i.on{background:#fff}
-.lk-k{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lk-k button{width:68px;height:68px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:1.6rem;font-weight:600;cursor:pointer;justify-self:center}.lk-k button:active{background:rgba(255,255,255,.32)}.lk-f{margin-top:24px;background:none;border:0;color:rgba(255,255,255,.7);text-decoration:underline;cursor:pointer;font:inherit}.lk-sh{animation:lksh .35s}@keyframes lksh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-#dl{padding:0;border:0;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);background:var(--bg);color:var(--tx);width:min(420px,95vw);overflow:hidden}#dl[open]{display:flex;flex-direction:column}#dl::backdrop{background:rgba(15,23,42,.55)}
-</style><script>try{if(localStorage.getItem('dossie_lock'))document.documentElement.classList.add('locked')}catch(e){}</script></head><body><main id="v"></main>
+/* ===== Camada de design v37 ===== */
+:root{--bg:#f3f6f5;--bd:#e1e8e6;--ac2:#0b5f58;--sh:0 1px 2px rgba(16,42,38,.05),0 6px 18px rgba(16,42,38,.06);--sh2:0 2px 4px rgba(16,42,38,.08),0 12px 28px rgba(16,42,38,.12);--r:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1115;--card:#141d24;--bd:#243039;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);--sh2:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.4)}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+main{padding:18px 16px}
+h1{font-size:1.55rem;font-weight:800;letter-spacing:-.025em;margin:.1em 0 .7em}
+h2{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:0 0 .6em}
+h3{letter-spacing:-.01em}
+.c{border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:var(--sh);border-color:var(--bd);transition:box-shadow .2s,transform .2s}
+.c.it:hover,.c.it:active{box-shadow:var(--sh2)}.c.it:active{transform:scale(.995)}
+.mu{line-height:1.4}
+input,select,textarea{border-radius:12px;padding:11px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s;background:var(--card)}
+textarea{min-height:88px;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mu) 75%,transparent)}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2393a4b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--ac)}
+input[type=file]{padding:8px;min-height:0;width:100%;color:var(--mu);font-size:.88rem}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac);border:0;border-radius:9px;padding:8px 14px;margin-right:10px;cursor:pointer}
+button{border-radius:12px;min-height:44px;padding:9px 16px;font-weight:600;transition:transform .12s,box-shadow .15s,background .15s,filter .15s}
+button:active{transform:scale(.97)}
+button:hover{box-shadow:0 2px 8px rgba(16,42,38,.1)}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent)}
+button.p:hover{filter:brightness(1.07);box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 40%,transparent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent);outline-offset:2px}
+details.c,details{border-radius:var(--r)}
+details.c>summary,details>summary{list-style:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;padding:2px 0}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:8px;height:8px;border-right:2.5px solid var(--ac);border-bottom:2.5px solid var(--ac);transform:rotate(-45deg);transition:transform .2s;flex:none;margin:0 4px 0 2px}
+details[open]>summary::before{transform:rotate(45deg)}
+.tag{background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac);font-weight:600;padding:2px 10px}
+/* navegação */
+nav{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(16,42,38,.06)}
+nav a{position:relative;padding:9px 2px 8px;font-weight:600;transition:color .15s}
+nav a i{font-size:1.3rem;margin-bottom:2px;transition:transform .2s;filter:grayscale(.35);opacity:.85}
+nav a.on{background:none;color:var(--ac)}nav a.on i{transform:translateY(-1px) scale(1.12);filter:none;opacity:1}
+nav a.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--ac)}
+@media(min-width:900px){
+nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-top:0;padding:18px 12px;gap:2px}
+nav a{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:12px;font-size:.95rem}
+nav a i{display:inline;font-size:1.15rem;margin:0;filter:none;opacity:1}
+nav a:hover{background:color-mix(in srgb,var(--ac) 7%,transparent);color:var(--tx)}
+nav a.on{background:color-mix(in srgb,var(--ac) 12%,transparent);box-shadow:none}nav a.on::before{display:none}
+nav .lg{display:block;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;padding:4px 10px 14px}}
+/* tabelas */
+th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+.sq th{background:color-mix(in srgb,var(--bd) 35%,transparent)}
+.sq td:nth-child(2),.sq th:nth-child(2),.sq td:nth-child(4),.sq th:nth-child(4){text-align:left}
+.sq td:nth-child(4){max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu);font-size:.82rem}
+.sq td{padding:9px 8px}.sq tr.it{transition:background .12s}
+.sq td:nth-child(2) b{font-weight:650}
+.av{box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--bd)}
+@media(max-width:560px){.sq{margin-left:-4px;margin-right:-4px;padding:8px}.sq td:nth-child(2){white-space:nowrap}.sq td:nth-child(4){max-width:90px}}
+/* cabeçalho verde e métricas */
+.fh,.pg .hd{box-shadow:0 8px 24px rgba(6,78,59,.28)}
+.kp div{backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12)}
+/* diálogos */
+dialog{border:0;border-radius:20px;box-shadow:0 24px 70px rgba(8,20,24,.4);padding:18px}
+dialog::backdrop{background:rgba(10,22,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog[open]{animation:dlg .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* toast */
+.toast,#toast{border-radius:14px;box-shadow:var(--sh2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){.sq th:nth-child(3),.sq td:nth-child(3){display:none}.sq td{padding:9px 6px}}
+dialog button:focus-visible{outline-width:2px;outline-offset:-2px}
+</style></head><body><main id="v"></main>
 <nav><b class="lg">⚽ Dossiê de Treino</b><select id="epsel" class="epsel"></select><a href="#hoje"><i>🏠</i>Início</a><a href="#presencas"><i>✅</i>Presenças</a><a class="f" href="#meso"><i>🗂️</i>Mesociclos</a><a href="#plano"><i>🗓️</i>Plano</a><a class="f" href="#exercicios"><i>📋</i>Exercícios</a><a href="#atletas"><i>👥</i>Atletas</a><a href="#jogos"><i>🏆</i>Jogos</a><a class="f" href="#epocas"><i>📆</i>Épocas</a><a href="#dados"><i>💾</i>Dados</a><div id="sstat" class="sstat"></div></nav>
-<dialog id="d"></dialog><dialog id="dd"></dialog><dialog id="dc"></dialog><dialog id="dr"></dialog><dialog id="dl"></dialog><div id="lock" role="dialog" aria-modal="true" aria-label="Código de acesso"></div>
+<dialog id="d"></dialog><dialog id="dd"></dialog><dialog id="dc"></dialog><dialog id="dr"></dialog>
 <script src="jszip.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -233,6 +296,7 @@ ${at.map(a=>{const s=est(a),x=g.atl[a.id]||{};return `<div class="pr" style="fle
 <h2 style="margin-top:12px">Suplentes</h2><div class="banco" ondragover="event.preventDefault()" ondrop="dropJ(event,'b',0)">${banco.map(a=>`<span class="chip${JG.sel&&JG.sel.t=='b'&&JG.sel.v==a.id?' sel':''}" draggable="true" ondragstart="dragJ(event,'b',${a.id})" onclick="clicaBanco(${a.id})"><span class="av">${av(a)}</span>${pn(a)}</span>`).join('')||'<span class="mu">Convoca atletas para aparecerem aqui.</span>'}</div><div class="mu" style="margin-top:6px">Arrasta um suplente para o campo (ou toca no suplente e depois no lugar). Arrasta um jogador do campo para os suplentes para o tirar.</div></div></div>
 <div class="c"><h2>Notas do jogo</h2><textarea style="width:100%" rows="3" onchange="mj(${g.id},g=>g.notas=this.value)">${esc(g.notas||'')}</textarea><div class="r" style="margin-top:8px"><button onclick="apagarJogo(${g.id})">Apagar jogo</button></div></div>`},
 async dados(){return await syncInfo()}};
+try{['dossie_lock','dossie_lk_f'].forEach(k=>localStorage.removeItem(k))}catch(e){}
 async function go(){let k=location.hash.slice(1)||'hoje';if(matchMedia('(max-width:899px)').matches&&!['hoje','presencas','plano','aniversarios','atletas','atleta','jogos','jogo','calendario','dados'].includes(k))k='hoje';const f=document.activeElement.id,pos=document.activeElement.selectionStart;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+({atleta:'atletas',jogo:'jogos',aniversarios:'hoje',calendario:'hoje'}[k]||k)));atualizarSstat();const es=$('#epsel');if(es&&EP.list.length){es.innerHTML=EP.list.map(x=>`<option value="${x.id}" ${x.id==EP.id?'selected':''}>${esc(x.nome)}</option>`).join('');es.onchange=()=>mudarEp(es.value)}$('#v').innerHTML=await(V[k]||V.hoje)();if(f&&$('#'+f)){$('#'+f).focus();try{$('#'+f).setSelectionRange(pos,pos)}catch(e){}}try{localStorage.setItem('dossie_ms',JSON.stringify({id:MS.id,sel:MS.sel,t:[...TAGS]}))}catch(e){}}
 async function exer(id){const e=(await all('ex')).find(x=>x.id==id),h=hoje(),tr=(await all('treinos')).filter(t=>t.data>=h).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,40),[ti]=resumo(e,9999),f=(l,v)=>v?`<div class="xc"><h3>${l}</h3><pre>${esc(v)}</pre></div>`:'';
 $('#d').className='big';$('#d').innerHTML=`<div class="xh"><div><h1>${esc(ti||tit0(e))}</h1><div class="mu">${PT[e.parte]} · ${e.tempo_min||'?'} min</div></div><button onclick="$('#d').close()">✕</button></div><div class="xg"><div class="xl">${e.img?`<img class="xbig" src="${e.img}">`:''}<div style="margin-top:8px">${labChips(e)}</div></div><div>${f('Descrição',e.descricao)}${f('Objetivos específicos',e.objetivos)}${f('Critérios de êxito',e.criterios_exito)}${f('Variantes',e.variantes)}${f('Instrução / Feedback',e.instrucoes)}</div></div>
@@ -670,9 +734,9 @@ const secSync=DBX.cfg?`<section class="dp-s"><h2><i>☁️</i>Sincronização au
 <div class="dp-step"><span class="dp-n">3</span><div style="flex:1"><b>Código</b><div class="dp-act" style="margin-top:6px"><input id="dbxcode" class="dp-in" style="flex:1;min-width:160px" placeholder="Código que o Dropbox mostrar"><button class="dp-btn p" onclick="dbxLigar()">Ligar</button></div></div></div></div>${ref}</section>`;
 const secCopias=`<section class="dp-s"><h2><i>💾</i>Cópias de segurança</h2><p class="dp-p">Guarda um ficheiro com todos os teus dados. «Receber» junta os dados de outro ficheiro com os deste aparelho, sem apagar nada.</p><div class="dp-act"><button class="dp-btn p" onclick="exportarSync()">⬇️ Descarregar cópia</button><label class="dp-btn">📥 Receber ficheiro<input type="file" accept=".json" hidden onchange="receberSync(this.files[0])"></label></div></section>`;
 const secHor=`<section class="dp-s"><h2><i>🕒</i>Horários de treino</h2><p class="dp-p">Aparecem no plano diário e no Início (ex. 18H15 – 19H30).</p><div class="dp-hor">${[1,2,3,4,5,6,0].map(i=>`<label>${WDN[i]}<input value="${esc(HOR()[i]||'')}" placeholder="—" onchange="gHor(${i},this.value)"></label>`).join('')}</div></section>`;
-const lk=lkCfg(),secSeg=`<section class="dp-s"><h2><i>🔒</i>Segurança <span class="dp-chip ${lk?'ok':'off'}">● ${lk?'código ativo':'sem código'}</span></h2><p class="dp-p">Protege os dados dos atletas: a app pede um código ao abrir. O código fica só neste aparelho.</p>${lk?`<label class="cx-l" style="margin-bottom:10px">Bloquear automaticamente<select onchange="lkMin(this.value)">${[[0,'Sempre que saio da app'],[1,'Após 1 minuto'],[5,'Após 5 minutos'],[15,'Após 15 minutos'],[-1,'Só ao abrir a app']].map(([v,l])=>`<option value="${v}" ${v==lk.min?'selected':''}>${l}</option>`).join('')}</select></label><div class="dp-act"><button class="dp-btn p" onclick="lkBloquear()">🔒 Bloquear agora</button><button class="dp-btn" onclick="lkDlg('mudar')">Mudar código</button><button class="dp-btn" onclick="lkDlg('remover')">Remover</button></div>`:`<div class="dp-act"><button class="dp-btn p" onclick="lkDlg('novo')">🔒 Definir código</button></div>`}<p class="dp-p" style="margin:10px 0 0;font-size:.78rem">O código bloqueia o acesso à app, mas não encripta os dados guardados no aparelho nem no Dropbox.</p></section>`;
+
 const secFich=`<section class="dp-s"><h2><i>📁</i>Ficheiros</h2><div class="dp-row"><div><b>Modelo Word</b><div class="dp-p" style="margin:0">Carrega o modelo_mesociclo.docx. Fica só neste aparelho.</div></div><label class="dp-btn">Escolher<input type="file" accept=".docx" hidden onchange="carregarModelo(this.files[0])"></label></div><div class="dp-row"><div><b>Importar ficheiros antigos</b><div class="dp-p" style="margin:0">exercicios_para_app.json, dados do Notion e cópias antigas (substituem registos com o mesmo número).</div></div><label class="dp-btn">Escolher<input type="file" accept=".json" hidden onchange="importar(this.files[0])"></label></div></section>`;
-return `<div class="dp-h"><div><h1>Dados</h1><div class="dp-sub">Sincronização, cópias de segurança e definições deste aparelho</div></div></div><div class="dp-kpis">${kSync}${kBk}${kPr}</div><div class="dp-stats"><span class="mu">Neste aparelho</span><span>👥 ${nn.atletas} atletas</span><span>🗓️ ${nn.treinos} treinos</span><span>🏆 ${nn.jogos} jogos</span><span>📋 ${nn.ex} exercícios</span><span>📁 ${nn.meso} mesociclos</span><span>${nn.epocas} época(s)</span></div><div class="dp-g"><div class="dp-col">${secSync}${secCopias}</div><div class="dp-col">${secHor}${secSeg}${secFich}</div></div>`}
+return `<div class="dp-h"><div><h1>Dados</h1><div class="dp-sub">Sincronização, cópias de segurança e definições deste aparelho</div></div></div><div class="dp-kpis">${kSync}${kBk}${kPr}</div><div class="dp-stats"><span class="mu">Neste aparelho</span><span>👥 ${nn.atletas} atletas</span><span>🗓️ ${nn.treinos} treinos</span><span>🏆 ${nn.jogos} jogos</span><span>📋 ${nn.ex} exercícios</span><span>📁 ${nn.meso} mesociclos</span><span>${nn.epocas} época(s)</span></div><div class="dp-g"><div class="dp-col">${secSync}${secCopias}</div><div class="dp-col">${secHor}${secFich}</div></div>`}
 
 const DBX={cfg:null,busy:false,t:null,erro:''},DBX_MS={v:3000};
 const DBXU={tok:'https://api.dropboxapi.com/oauth2/token',meta:'https://api.dropboxapi.com/2/files/get_metadata',list:'https://api.dropboxapi.com/2/files/list_folder',del:'https://api.dropboxapi.com/2/files/delete_v2',dl:'https://content.dropboxapi.com/2/files/download',up:'https://content.dropboxapi.com/2/files/upload',cur:'https://api.dropboxapi.com/2/files/list_folder/get_latest_cursor',lp:'https://notify.dropboxapi.com/2/files/list_folder/longpoll'};
@@ -891,34 +955,6 @@ const chip=(t,c)=>`<span class="tag" style="${c?'background:'+c+';color:#fff':''
 return `<div class="c"><h2>Assiduidade média por mês</h2><div class="r" style="gap:6px;margin-bottom:6px">${chip('Média da época '+med+'%')}${chip('Melhor mês '+MC[+best.k.slice(5)-1]+' '+best.v+'%')}${dl==null?'':chip((dl>0?'▲ +':dl<0?'▼ ':'= ')+(dl==0?'':dl+' pp ')+'face a '+MC[+pen.k.slice(5)-1],dl>0?'#16a34a':dl<0?'#dc2626':'#64748b')}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Assiduidade média por mês">${grid}${bars}${line}</svg><div class="mu" style="font-size:.78rem">Presenças a dividir por presenças + faltas de todos os atletas (dispensados e fora da equipa não contam).</div></div>`}
 const estUlt=(real,id)=>{for(let i=real.length-1;i>=0;i--){const x=stT(real[i],id);if(x)return x}return ''};
 
-/* ===== Bloqueio com código de acesso ===== */
-const LK={buf:'',hide:0,act:Date.now(),busy:false};
-const lkCfg=()=>{try{return JSON.parse(localStorage.getItem('dossie_lock')||'null')}catch(e){return null}},u8=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0))},lkOn=()=>document.documentElement.classList.contains('locked');
-async function lkHash(pin,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return b64u(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8(salt),iterations:it},k,256))}
-async function lkGravar(pin,min){const salt=b64u(crypto.getRandomValues(new Uint8Array(16))),it=150000,o=lkCfg();localStorage.setItem('dossie_lock',JSON.stringify({s:salt,it,len:pin.length,h:await lkHash(pin,salt,it),min:min!=null?min:(o?o.min:5)}))}
-async function lkVerifica(pin){const c=lkCfg();return !!c&&(await lkHash(pin,c.s,c.it))===c.h}
-function lkEspera(){try{const f=JSON.parse(localStorage.getItem('dossie_lk_f')||'null');return f&&f.t>Date.now()?Math.ceil((f.t-Date.now())/1000):0}catch(e){return 0}}
-function lkDesenhar(msg,erro){const c=lkCfg(),L=$('#lock');if(!c||!L)return;L.innerHTML=`<div class="lk-b"><div class="lk-ic">⚽</div><h1>Dossiê de Treino</h1><p class="lk-s" ${erro?'style="color:#fca5a5"':''}>${msg||'Introduz o código de acesso'}</p><div class="lk-d ${erro?'lk-sh':''}" aria-hidden="true">${Array.from({length:c.len},(_,i)=>`<i class="${i<LK.buf.length?'on':''}"></i>`).join('')}</div><div class="lk-k">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button onclick="lkTecla('${k}')" aria-label="${k=='⌫'?'Apagar':k}">${k}</button>`).join('')}</div><button class="lk-f" onclick="lkEsqueci()">Esqueci-me do código</button></div>`}
-async function lkTecla(k){const c=lkCfg();if(!c||LK.busy||!lkOn())return;const w=lkEspera();if(w){return lkDesenhar('Demasiadas tentativas. Tenta daqui a '+w+' s.',true)}
-if(k=='⌫')LK.buf=LK.buf.slice(0,-1);else if(LK.buf.length<c.len)LK.buf+=k;lkDesenhar();
-if(LK.buf.length==c.len){LK.busy=true;const ok=await lkVerifica(LK.buf);LK.busy=false;LK.buf='';
-if(ok){localStorage.removeItem('dossie_lk_f');document.documentElement.classList.remove('locked');LK.act=Date.now();$('#lock').innerHTML=''}
-else{let f={n:0,t:0};try{f=JSON.parse(localStorage.getItem('dossie_lk_f')||'null')||f}catch(e){}f.n++;if(f.n>=5)f.t=Date.now()+Math.min(900,30*Math.pow(2,f.n-5))*1000;localStorage.setItem('dossie_lk_f',JSON.stringify(f));const e=lkEspera();lkDesenhar(e?'Demasiadas tentativas. Tenta daqui a '+e+' s.':'Código errado ('+Math.max(0,5-f.n)+' tentativas antes de esperar)',true)}}}
-function lkBloquear(){if(!lkCfg())return;document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(e){}});LK.buf='';document.documentElement.classList.add('locked');lkDesenhar();window.scrollTo&&window.scrollTo(0,0)}
-function lkMin(v){const c=lkCfg();if(c){c.min=+v;localStorage.setItem('dossie_lock',JSON.stringify(c))}}
-function lkDlg(modo){const t={novo:'Definir código',mudar:'Mudar código',remover:'Remover código'}[modo],F=(i,l)=>`<label class="cx-l">${l}<input id="lk_${i}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>`;
-$('#dl').innerHTML=`<div class="cx-h"><div><div class="cx-t">${t}</div><div class="cx-sub">${modo=='remover'?'Confirma o código atual para desligar o bloqueio.':'4 a 6 dígitos. Fica só neste aparelho.'}</div></div><button class="cx-x" onclick="$('#dl').close()" aria-label="Fechar">✕</button></div><div class="cx-b" style="gap:10px">${modo!='novo'?F('a','Código atual'):''}${modo!='remover'?F('n','Novo código')+F('r','Repetir o novo código'):''}<div id="lk_m" class="cx-w"></div></div><div class="cx-ft"><button class="cx-a2" onclick="$('#dl').close()"><span>Cancelar</span></button><button class="cx-a2 p" onclick="lkSalvar('${modo}')"><span>${modo=='remover'?'Remover':'Guardar'}</span></button></div>`;$('#dl').showModal()}
-async function lkSalvar(modo){const v=i=>(($('#lk_'+i)||{}).value||''),m=t=>{$('#lk_m').textContent=t};
-if(modo!='novo'&&!(await lkVerifica(v('a'))))return m('O código atual não está certo.');
-if(modo=='remover'){localStorage.removeItem('dossie_lock');localStorage.removeItem('dossie_lk_f');$('#dl').close();await go();return toast('Código removido')}
-const n=v('n');if(!/^\d{4,6}$/.test(n))return m('Usa 4 a 6 dígitos.');if(n!=v('r'))return m('Os dois códigos não coincidem.');
-await lkGravar(n);$('#dl').close();await go();toast('Código guardado ✔ A app vai pedi-lo ao abrir')}
-async function lkEsqueci(){if(!confirm('Se te esqueceste do código, só é possível repor a app neste aparelho: os dados guardados aqui são apagados.\n\nSe tiveres o Dropbox ligado ou uma cópia de segurança, recuperas tudo depois.\n\nContinuar?'))return;if((prompt('Para confirmar, escreve APAGAR')||'').trim().toUpperCase()!=='APAGAR')return;try{localStorage.clear()}catch(e){}try{if(window.caches)(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}indexedDB.deleteDatabase('dossie');setTimeout(()=>location.reload(),400)}
-document.addEventListener('keydown',e=>{if(!lkOn())return;if(/^\d$/.test(e.key)){e.preventDefault();lkTecla(e.key)}else if(e.key=='Backspace'){e.preventDefault();lkTecla('⌫')}},true);
-['pointerdown','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{LK.act=Date.now()},true));
-document.addEventListener('visibilitychange',()=>{const c=lkCfg();if(document.visibilityState=='hidden')LK.hide=Date.now();else if(c&&c.min>=0&&!lkOn()&&Date.now()-LK.hide>=c.min*60000&&LK.hide)lkBloquear()});
-setInterval(()=>{const c=lkCfg();if(c&&c.min>0&&!lkOn()&&document.visibilityState=='visible'&&Date.now()-LK.act>c.min*60000)lkBloquear()},15000);
-if(lkCfg())lkDesenhar();else document.documentElement.classList.remove('locked');
 const titM=m=>{const y=(m.mes||(m.ini||'').slice(0,7)).split('-');return y[0]&&+y[1]?`Mesociclo – ${MN[+y[1]]} ${y[0]}`:m.titulo};
 const HOR=()=>{try{return Object.assign({2:'18H15 – 19H30',4:'18H30 – 19H30',5:'18H30 – 19H30'},JSON.parse(localStorage.getItem('dossie_horas')||'{}'))}catch(e){return{}}},gHor=(i,v)=>{const h=HOR();h[i]=v;localStorage.setItem('dossie_horas',JSON.stringify(h))};
 const WDL=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'],PC={inicial:'#d97706',fundamental:'#0b6b4f',final:'#2563eb'};
