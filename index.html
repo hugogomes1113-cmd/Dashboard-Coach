@@ -230,6 +230,7 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:
 .pitch .ss{-webkit-appearance:none;appearance:none;width:78px;min-width:0;max-width:none;margin-left:calc(50% - 39px)!important;height:20px;min-height:0;line-height:20px;margin:4px auto 0;padding:0 15px 0 8px;display:block;font:700 .62rem system-ui,sans-serif;text-align:center;text-align-last:center;color:#0f5132;border:0;border-radius:10px;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%230f5132'/%3E%3C/svg%3E") no-repeat right 6px center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .pitch .ss:active{background-color:#fff}
 @media(max-width:600px){.pitch .ss{width:70px;margin-left:calc(50% - 35px)!important;font-size:.58rem;padding:0 13px 0 5px}}
+#dv .cx-b.pv-w{padding:6px}.pv-w section.docx{overflow:visible!important}.docx-wrapper>section.docx{max-width:none}
 #dv .cx-b.pv-b{display:block;background:#dfe5e9;padding:10px;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pv-pg{display:block;width:100%;height:auto;margin:0 auto 12px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.3);background:#fff}
 @media screen and (max-width:899px){.pg{display:none!important}.hd-m{display:none}}
@@ -1006,15 +1007,15 @@ ${atr.length?`<section class="cx-s"><h3><i>⏰</i>Em atraso</h3><div class="qa-c
 const PV={blob:null,nome:'',txt:'',fb:null},PG_G='#027F56',PG_LG='#E2F1EA';
 async function pdfjsLib_(){if(window.pdfjsLib)return window.pdfjsLib;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='pdf.min.js';s.onload=ok;s.onerror=()=>ko(new Error('pdf.js'));document.head.appendChild(s)});window.pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return window.pdfjsLib}
 async function pvPag(px){const lib=await pdfjsLib_(),doc=await lib.getDocument({data:await PV.blob.arrayBuffer()}).promise,cs=[];for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:px/v0.width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;cs.push(c)}return cs}
-const pvFile=()=>new File([PV.blob],PV.nome+'.pdf',{type:'application/pdf'});
-async function pdfVer(d,nome,txt,fb){PV.blob=d.output('blob');PV.nome=nome;PV.txt=txt||'';PV.fb=fb||null;const dv=$('#dv');
+const pvFile=()=>new File([PV.blob],PV.nome+'.'+(PV.ext||'pdf'),{type:PV.mime||'application/pdf'});
+async function pdfVer(d,nome,txt,fb){PV.ext='pdf';PV.mime='application/pdf';PV.blob=d.output('blob');PV.nome=nome;PV.txt=txt||'';PV.fb=fb||null;const dv=$('#dv');
 dv.innerHTML=`<div class="cx-h"><div><div class="cx-t">📄 ${esc(nome)}</div><div class="cx-sub">Pré-visualização · ${(PV.blob.size/1024).toFixed(0)} KB</div></div><button class="cx-x" onclick="$('#dv').close()" aria-label="Fechar">✕</button></div><div class="cx-b pv-b" id="pvb"><p class="mu" style="text-align:center;padding:30px 0">A preparar a pré-visualização…</p></div><div class="cx-ft"><button class="cx-a2" onclick="pvImg()"><b>🖼️</b><span>Imagem<small>PNG</small></span></button><button class="cx-a2" onclick="pvGuardar()"><b>💾</b><span>Guardar<small>ficheiro PDF</small></span></button><button class="cx-a2 p" onclick="pvPartilhar()"><b>📲</b><span>WhatsApp<small>enviar PDF</small></span></button></div>`;
 if(!dv.open)dv.showModal();
 try{const w=Math.min(window.innerWidth,860),cs=await pvPag(Math.round(w*Math.min(window.devicePixelRatio||1,2))),b=$('#pvb');b.innerHTML='';cs.forEach(c=>{c.className='pv-pg';b.appendChild(c)})}
 catch(e){$('#pvb').innerHTML='<div style="text-align:center;padding:26px 10px"><p class="mu">Não consegui mostrar a pré-visualização aqui (falta o ficheiro pdf.min.js no GitHub?). O PDF está pronto.</p><button class="p" onclick="pvAbrir()">Abrir PDF</button></div>'}}
 function pvAbrir(){window.open(URL.createObjectURL(PV.blob),'_blank')}
 async function pvPartilhar(){const f=pvFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:PV.txt});return}}catch(e){if(e.name=='AbortError')return}pvGuardar();window.open('https://wa.me/?text='+encodeURIComponent(PV.txt),'_blank')}
-function pvGuardar(){const f=pvFile(),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('PDF guardado ✔ '+f.name)}
+function pvGuardar(){const f=pvFile(),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('Ficheiro guardado ✔ '+f.name)}
 async function pvImg(){toast('A preparar a imagem…');try{const cs=await pvPag(1240),fs=await Promise.all(cs.map((c,i)=>new Promise(r=>c.toBlob(b=>r(new File([b],PV.nome+(cs.length>1?' '+(i+1):'')+'.png',{type:'image/png'})),'image/png'))));
 try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,text:PV.txt});return}}catch(e){if(e.name=='AbortError')return}
 fs.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()});toast('Imagem guardada ✔')}catch(e){alert('Não consegui criar a imagem: '+e.message)}}
@@ -1044,31 +1045,17 @@ const sec=(rot,it)=>{if(!it.length||ty+4+3.7*it.length>fim+1)return;pdfT(d,rot,t
 sec('OBJETIVOS',ob);sec('CRITÉRIOS DE ÊXITO',ce);y+=ch+gap});
 const nh=Math.min(foot-y,28);if(notas&&nh>=14){PD.draw(d,'#d7e7df');d.setLineWidth(.3);d.roundedRect(15,y,180,nh,2.5,2.5,'S');pdfT(d,'NOTAS DO TREINADOR',18,y+4.5,{size:8,bold:true,color:PG_G})}
 pe()}
-function pdfMesoDoc(d,m,ex,C){const L=C.L,cf=C.cf,pl=planoDe(m),E=id=>ex.find(x=>x.id==id),ym=(m.mes||(m.ini||'').slice(0,7)).split('-'),nome=ym[0]&&+ym[1]?MN[+ym[1]]+' '+ym[0]:titM(m),pe=()=>pdfPe(d,titM(m).replace('–','-')),
-dias=pl.map(([dd,pt])=>{const LS=PK.map(p=>pt[p].map(E).filter(Boolean)),pm=LS.map(l=>l.reduce((s,e)=>s+(e.tempo_min||0),0));return{d:dd,LS,pm,min:pm.reduce((a,b)=>a+b,0),f:(m.fechados||[]).includes(dd)}}),
-pmT=PK.map((_,i)=>dias.reduce((s,x)=>s+x.pm[i],0)),minT=pmT.reduce((a,b)=>a+b,0),uso=new Map();dias.forEach(x=>x.LS.forEach((l,i)=>l.forEach(e=>{if(!uso.has(e.id))uso.set(e.id,{e,p:PK[i],n:0,d0:x.d});uso.get(e.id).n++})));
-const eta=new Map();[...uso.values()].forEach(u=>(u.e.etiquetas||[]).forEach(t=>eta.set(t,(eta.get(t)||0)+1)));const top=[...eta].sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]),nf=dias.filter(x=>x.f).length;let y=12;
-pdfCab(d,L,'MESOCICLO',nome,cf.escalao||'',y);y+=27;pdfT(d,[cf.equipa||'SC Esmoriz',cf.treinador?'Treinador: '+cf.treinador:''].filter(Boolean).join('  ·  '),15,y+1.5,{size:9,color:'#555555',max:180});y+=7;
-y=pdfTiles(d,y,[[dias.length,'Treinos planeados'],[uso.size,'Exercícios diferentes'],[minT+"'",'Minutos de treino'],[nf+'/'+dias.length,'Dias fechados']]);
-if(minT){pdfT(d,'DISTRIBUIÇÃO DO TEMPO',15,y+1,{size:8,bold:true,color:PG_G});y+=4;y=pdfBarra(d,y,pmT,minT)}
-if(top.length)y=pdfChips(d,'FOCO DO MESOCICLO',top,y);
-const cw=[27,51,51,51],cx=[15,42,93,144],hd=['Dia','Inicial','Fundamental','Final'],foot=286;
-const cab=()=>{PD.fill(d,PG_G);d.rect(15,y,180,7,'F');hd.forEach((h,i)=>pdfT(d,h,cx[i]+2,y+3.6,{size:8.5,bold:true,color:'#ffffff'}));pdfT(d,"Min",193,y+3.6,{size:8.5,bold:true,color:'#ffffff',align:'right'});y+=7};
-pdfT(d,'TREINO A TREINO',15,y+1,{size:8,bold:true,color:PG_G});y+=4;cab();
-dias.forEach((x,k)=>{d.setFont('helvetica','normal');d.setFontSize(7.6);const cel=x.LS.map(l=>l.flatMap(e=>d.splitTextToSize('• '+tit0(e)+" ("+(e.tempo_min||'?')+"')",cw[1]-4))),rh=Math.max(10,Math.max(...cel.map(c=>c.length))*3.5+3);
-if(y+rh>foot){pe();d.addPage();y=15;cab()}if(k%2==0){PD.fill(d,'#f6fbf8');d.rect(15,y,180,rh,'F')}PD.draw(d,'#d7e7df');d.setLineWidth(.2);d.line(15,y+rh,195,y+rh);
-pdfT(d,WDN[dt(x.d).getDay()]+' '+fd(x.d).slice(0,5),cx[0]+2,y+4,{size:8.5,bold:true,color:'#14202b'});if(x.f)pdfT(d,'fechado',cx[0]+2,y+8,{size:6.8,bold:true,color:'#16a34a'});
-cel.forEach((c,i)=>c.forEach((l,j)=>pdfT(d,l,cx[i+1]+2,y+3.6+j*3.5,{size:7.6,color:'#1f2937'})));pdfT(d,String(x.min),193,y+4,{size:8.5,bold:true,color:PG_G,align:'right'});y+=rh});
-if(!dias.length)pdfT(d,'Ainda não há dias planeados.',15,y+5,{size:9,color:'#555555'});
-pe();const U=[...uso.values()].sort((a,b)=>PK.indexOf(a.p)-PK.indexOf(b.p)||a.d0.localeCompare(b.d0));
-if(U.length){d.addPage();y=12;pdfCab(d,L,'MESOCICLO',nome,'Exercícios usados',y);y+=30;
-U.forEach(u=>{const e=u.e,col=PC[u.p],rh=23;if(y+rh>foot){pe();d.addPage();y=15}PD.fill(d,'#ffffff');PD.draw(d,'#d7e7df');d.setLineWidth(.3);d.roundedRect(15,y,180,rh,2.5,2.5,'S');PD.fill(d,col);d.roundedRect(15,y,3,rh,1.5,1.5,'F');pdfImg(d,e.img,'ex'+e.id,21,y+2.5,30,rh-5);
-const tx=55,tw=136;pdfT(d,tit0(e),tx,y+5,{size:10,bold:true,color:'#14202b',max:tw});pdfT(d,PT[u.p].replace('Parte ','').toUpperCase()+" · "+(e.tempo_min||'?')+"' · "+u.n+(u.n==1?' treino':' treinos'),tx,y+9.6,{size:7.5,bold:true,color:col});
-const ob=lines(e.objetivos,2,95);ob.forEach((o,i)=>pdfPar(d,'• '+o,tx,y+14+i*3.8,tw,1,{size:7.8,lh:3.8}));y+=rh+2.5});pe()}}
 const mNome=m=>{const y=(m.mes||(m.ini||'').slice(0,7)).split('-');return y[0]&&+y[1]?MN[+y[1]]+' '+y[0]:'mesociclo'};
 async function verPlanoDia(mid,dia){toast('A gerar o plano…');try{const [me,ex,C,J]=await Promise.all([all('meso'),all('ex'),pdfCtx(),pdfLib()]),m=me.find(x=>x.id==mid),pl=planoDe(m),i=pl.findIndex(x=>x[0]==dia);if(i<0)return;const d=new J({unit:'mm',format:'a4',compress:true});pdfPlanoPag(d,{m,dia,pt:pl[i][1],ex,idx:i+1,tot:pl.length,C});await pdfVer(d,'Treino '+fd(dia).slice(0,5).replace('/','-'),textoDia(m,dia,pl[i][1],ex))}catch(e){alert('Não consegui gerar o plano: '+e.message)}}
 async function verPlanoTodos(mid){toast('A gerar o plano…');try{const [me,ex,C,J]=await Promise.all([all('meso'),all('ex'),pdfCtx(),pdfLib()]),m=me.find(x=>x.id==mid),pl=planoDe(m);if(!pl.length)return toast('Ainda não há dias planeados');const d=new J({unit:'mm',format:'a4',compress:true});pl.forEach(([dia,pt],i)=>{if(i)d.addPage();pdfPlanoPag(d,{m,dia,pt,ex,idx:i+1,tot:pl.length,C})});await pdfVer(d,'Plano de treinos '+mNome(m),'*Plano de treinos '+mNome(m)+'*')}catch(e){alert('Não consegui gerar o plano: '+e.message)}}
-async function verMeso(mid){toast('A gerar o mesociclo…');try{const [me,ex,C,J]=await Promise.all([all('meso'),all('ex'),pdfCtx(),pdfLib()]),m=me.find(x=>x.id==mid),d=new J({unit:'mm',format:'a4',compress:true});pdfMesoDoc(d,m,ex,C);await pdfVer(d,'Mesociclo '+mNome(m),'*Mesociclo '+mNome(m)+'*')}catch(e){alert('Não consegui gerar o mesociclo: '+e.message)}}
+const MIME_DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+async function verMeso(mid){toast('A gerar o mesociclo…');try{const m=(await all('meso')).find(x=>x.id==mid);if(!m)return;const u=await gerarDocx(mid);if(!u)return;
+PV.blob=new Blob([u],{type:MIME_DOCX});PV.nome=titM(m).replace(' – ',' - ').replace(/[\\/:*?"<>|]/g,'');PV.txt='*'+titM(m)+'*';PV.ext='docx';PV.mime=MIME_DOCX;PV.fb=null;const dv=$('#dv');
+dv.innerHTML=`<div class="cx-h"><div><div class="cx-t">🗂️ ${esc(PV.nome)}</div><div class="cx-sub">Mesociclo em Word · pré-visualização</div></div><button class="cx-x" onclick="$('#dv').close()" aria-label="Fechar">✕</button></div><div class="cx-b pv-b pv-w" id="pvb"><p class="mu" style="text-align:center;padding:30px 0">A preparar a pré-visualização…</p></div><div class="cx-ft"><button class="cx-a2" onclick="pvGuardar()"><b>💾</b><span>Guardar<small>ficheiro Word</small></span></button><button class="cx-a2 p" onclick="pvPartilhar()"><b>📲</b><span>WhatsApp<small>enviar ficheiro</small></span></button></div>`;if(!dv.open)dv.showModal();
+try{await docxLib_();const b=$('#pvb');b.innerHTML='';await window.docx.renderAsync(PV.blob,b,null,{className:'docx',inWrapper:true,ignoreWidth:false,ignoreHeight:false,breakPages:true});
+const w=b.clientWidth-20;b.querySelectorAll('.docx-wrapper').forEach(x=>{x.style.padding='0';x.style.background='transparent'});b.querySelectorAll('section.docx').forEach(x=>{x.style.margin='0 auto 12px';x.style.boxShadow='0 2px 10px rgba(0,0,0,.3)'});const sc=b.querySelector('section.docx');if(sc){const nec=Math.max(sc.offsetWidth,...[...sc.querySelectorAll('table')].map(t=>t.offsetLeft+t.offsetWidth+8)),z=Math.min(1,w/nec);b.querySelectorAll('.docx-wrapper').forEach(x=>x.style.zoom=z)}}
+catch(e){$('#pvb').innerHTML='<div style="text-align:center;padding:26px 10px"><p class="mu">Não consegui mostrar a pré-visualização aqui (falta o ficheiro docx-preview.min.js no GitHub?). O ficheiro Word está pronto: usa «Guardar» ou «WhatsApp».</p></div>'}}catch(e){alert('Não consegui gerar o mesociclo: '+e.message)}}
+async function docxLib_(){if(window.docx)return;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='docx-preview.min.js';s.onload=ok;s.onerror=()=>ko(new Error('docx-preview'));document.head.appendChild(s)})}
 const enviarWA=verPlanoDia;
 /* ===== relatório mensal para os pais ===== */
 const RMES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],relMes=ym=>RMES[+ym.slice(5,7)-1]+' '+ym.slice(0,4),REL={ym:null};
